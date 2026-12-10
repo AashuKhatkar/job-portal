@@ -1,14 +1,28 @@
 import React, { useContext } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { LoginContext } from './ContextProvider/Context';
 import { toast } from 'react-toastify';
 
 export const DemoSwitcherBanner = () => {
     const { user, quickLogin, logout } = useContext(LoginContext);
+    const navigate = useNavigate();
 
     const handleQuickSwitch = async (role) => {
         try {
             await quickLogin(role);
-            toast.success(`Switched to demo ${role.toUpperCase()} account!`, { autoClose: 2000 });
+
+            // Navigate to the dashboard for the selected role
+            if (role === 'candidate') {
+                navigate('/my-applications');
+            } else if (role === 'recruiter') {
+                navigate('/recruiter/dashboard');
+            } else if (role === 'admin') {
+                navigate('/admin/analytics');
+            }
+
+            toast.success(`Switched to demo ${role.toUpperCase()} account!`, {
+                autoClose: 2000
+            });
         } catch (err) {
             toast.error(err.message || 'Failed to switch demo account');
         }
