@@ -86,7 +86,10 @@ export const DemoSwitcherBanner = () => {
                                 Signed in as: <strong className="text-slate-100">{user.name}</strong> ({user.role})
                             </span>
                             <button
-                                onClick={logout}
+                                onClick={() => {
+                                    logout();
+                                    navigate('/');
+                                }}
                                 className="text-rose-400 hover:text-rose-300 underline font-medium"
                             >
                                 Sign Out
