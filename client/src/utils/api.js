@@ -15,7 +15,11 @@ const getHeaders = (isMultipart = false) => {
 const handleResponse = async (res) => {
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-        throw new Error(data.error || `HTTP error ${res.status}`);
+        const errorMessage =
+            data.error ||
+            data.message ||
+            `Request failed with status ${res.status}`;
+        throw new Error(errorMessage);
     }
     return data;
 };
