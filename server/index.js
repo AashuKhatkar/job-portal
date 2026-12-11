@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import mongoSanitize from "express-mongo-sanitize";
+import mongoose from "mongoose";
 
 import connectDB from "./config/connectDB.js";
 import { seedDatabase } from "./seedData.js";
@@ -69,7 +70,16 @@ app.use("/auth", authRoutes);
 
 // Health check endpoint
 app.get("/api/health", (req, res) => {
-    res.status(200).json({ status: "healthy", timestamp: new Date().toISOString() });
+    const dbStatus = mongoose.connection.readyState;
+
+    const isDatabaseConnected = dbStatus === 1;
+
+    res.status(isDatabaseConnected ? 200 : 503).json({
+        status: isDatabaseConnected ? "healthy" : "unhealthy",
+        database: isDatabaseConnected ? "connected" : "disconnected",
+        uptime: process.uptime(),
+        timestamp: new Date().toISOString()
+    });
 });
 
 app.get("/", (req, res) => {
