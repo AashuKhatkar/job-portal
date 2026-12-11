@@ -11,10 +11,38 @@ const createToken = (userId, role) => {
 
 export const register = async (req, res) => {
     try {
-        const { name, email, password, role = 'candidate', companyName } = req.body;
+        const {
+            name,
+            email,
+            password,
+            role = 'candidate',
+            companyName
+            } = req.body;
 
-        if (!name || !email || !password) {
-            return res.status(400).json({ error: 'Name, email, and password are required.' });
+            if (!name || !email || !password) {
+            return res.status(400).json({
+                error: 'Name, email, and password are required.'
+            });
+            }
+
+            if (name.trim().length < 2) {
+            return res.status(400).json({
+                error: 'Name must contain at least 2 characters.'
+            });
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailRegex.test(email.trim())) {
+            return res.status(400).json({
+                error: 'Please enter a valid email address.'
+            });
+            }
+
+            if (password.length < 8) {
+            return res.status(400).json({
+                error: 'Password must contain at least 8 characters.'
+            });
         }
 
         const existingUser = await User.findOne({ email: email.toLowerCase() });
@@ -22,8 +50,13 @@ export const register = async (req, res) => {
             return res.status(409).json({ error: 'User with this email already exists.' });
         }
 
-        const validRoles = ['candidate', 'recruiter', 'admin'];
-        const userRole = validRoles.includes(role) ? role : 'candidate';
+        const validRoles = ['candidate', 'recruiter'];
+        if (!validRoles.includes(role)) {
+            return res.status(400).json({
+                error: 'Invalid role selected.'
+            });
+        }
+        const userRole = role;
 
         const salt = await bcrypt.genSalt(10);
         const passwordHash = await bcrypt.hash(password, salt);
