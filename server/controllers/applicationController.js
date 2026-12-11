@@ -2,6 +2,7 @@ import Application from '../models/Application.js';
 import Job from '../models/Job.js';
 import CandidateProfile from '../models/CandidateProfile.js';
 import { sendStageChangeEmail } from '../utils/emailService.js';
+import mongoose from 'mongoose';
 
 // Valid transitions in the hiring state machine
 const PERMITTED_TRANSITIONS = {
@@ -18,7 +19,15 @@ export const applyForJob = async (req, res) => {
         const { jobId, resumeUrl, coverNote } = req.body;
 
         if (!jobId) {
-            return res.status(400).json({ error: 'Job ID is required.' });
+            return res.status(400).json({
+                error: 'Job ID is required.'
+            });
+        }
+
+        if (!mongoose.isValidObjectId(jobId)) {
+            return res.status(400).json({
+                error: 'Invalid job ID format.'
+            });
         }
 
         const job = await Job.findById(jobId);
