@@ -34,6 +34,3 @@ const addApplication = async (req, res) => {
 };
 
 export {addApplication};
-
-
-
