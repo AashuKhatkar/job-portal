@@ -6,6 +6,7 @@ export const FeaturedJobs = () => {
 
     const [jobs, setJobs] = useState([]);
 
+    // Fetch available jobs when the component mounts
     useEffect(() => {
         fetch("http://localhost:8080/jobs/all-jobs").then(res => res.json()).then(
             data => setJobs(data)
