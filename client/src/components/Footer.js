@@ -13,6 +13,7 @@ export const Footer = () => {
                     <span>• Multi-Role Hiring Platform</span>
                 </div>
 
+{/* Navigation links for different user roles */}
                 <div className="flex items-center space-x-6">
                     <Link to="/" className="hover:text-indigo-600 font-medium transition">
                         Job Board
