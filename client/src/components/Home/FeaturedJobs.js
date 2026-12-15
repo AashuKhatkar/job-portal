@@ -4,7 +4,8 @@ import { Link } from 'react-router-dom';
 import logoURL from '../../assets/img/logo.jpeg'
 
 export const FeaturedJobs = () => {
-
+    
+// Store jobs fetched from the server
     const [jobs, setJobs] = useState([]);
 
     useEffect(() => {
