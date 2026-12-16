@@ -326,11 +326,21 @@ export const JobPortal = () => {
                                         </span>
                                     </div>
 
-                                    <div className="flex items-center space-x-3 text-xs text-slate-500 mb-4">
+                                    
+                                    <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 mb-4">
                                         <span>📍 {job.location}</span>
                                         <span>•</span>
-                                        <span>💼 {job.minExp ? `${job.minExp}+ yrs exp` : 'Entry Level'}</span>
+                                        <span>
+                                            💼 {job.minExp ? `${job.minExp}+ yrs exp` : 'Entry Level'}
+                                        </span>
+
+                                        {job.deadline && (
+                                            <span className="text-rose-600 font-semibold">
+                                                📅 Apply by: {new Date(job.deadline).toLocaleDateString('en-IN')}
+                                            </span>
+                                        )}
                                     </div>
+
 
                                     <p className="text-xs text-slate-600 line-clamp-3 mb-4 leading-relaxed">
                                         {job.description}
