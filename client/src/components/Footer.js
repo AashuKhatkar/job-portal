@@ -13,6 +13,22 @@ export const Footer = () => {
                     <span>• Multi-Role Hiring Platform</span>
                 </div>
 
+{/* Navigation links for different user roles */}
+                <div className="flex items-center space-x-6">
+                    <Link to="/" className="hover:text-indigo-600 font-medium transition">
+                        Job Board
+                    </Link>
+                    <Link to="/my-applications" className="hover:text-indigo-600 font-medium transition">
+                        Tracker
+                    </Link>
+                    <Link to="/recruiter/dashboard" className="hover:text-indigo-600 font-medium transition">
+                        Recruiter Funnel
+                    </Link>
+                    <Link to="/admin/analytics" className="hover:text-indigo-600 font-medium transition">
+                        Admin Metrics
+                    </Link>
+                </div>
+
                 <div className="text-slate-400">
                     © {new Date().getFullYear()} HirePulse. All rights reserved.
                 </div>
