@@ -171,8 +171,16 @@ export const updateApplicationStage = async (req, res) => {
 export const addRecruiterNote = async (req, res) => {
     try {
         const { note } = req.body;
-        if (!note || !note.trim()) {
-            return res.status(400).json({ error: 'Note content cannot be empty.' });
+        if (typeof note !== 'string' || !note.trim()) {
+            return res.status(400).json({
+                error: 'Note content must be a non-empty text value.'
+            });
+        }
+
+        if (note.trim().length > 1000) {
+            return res.status(400).json({
+                error: 'Recruiter notes cannot exceed 1000 characters.'
+            });
         }
 
         const application = await Application.findById(req.params.id).populate('jobId');
