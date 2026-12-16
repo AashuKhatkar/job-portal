@@ -49,6 +49,44 @@ export const CandidateApplications = () => {
                 </Link>
             </div>
 
+
+{/* Application Statistics */}
+{!loading && applications.length > 0 && (
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+
+        <div className="bg-indigo-50 border border-indigo-100 p-5 rounded-2xl">
+            <p className="text-sm text-indigo-600 font-semibold">
+                Total Applications
+            </p>
+            <h2 className="text-3xl font-bold text-indigo-900 mt-2">
+                {applications.length}
+            </h2>
+        </div>
+
+        <div className="bg-amber-50 border border-amber-100 p-5 rounded-2xl">
+            <p className="text-sm text-amber-600 font-semibold">
+                Under Review
+            </p>
+            <h2 className="text-3xl font-bold text-amber-900 mt-2">
+                {applications.filter(app =>
+                    ['applied', 'shortlisted', 'interview'].includes(app.stage)
+                ).length}
+            </h2>
+        </div>
+
+        <div className="bg-emerald-50 border border-emerald-100 p-5 rounded-2xl">
+            <p className="text-sm text-emerald-600 font-semibold">
+                Offers Received
+            </p>
+            <h2 className="text-3xl font-bold text-emerald-900 mt-2">
+                {applications.filter(app => app.stage === 'offered').length}
+            </h2>
+        </div>
+
+    </div>
+)}
+
+
             {loading ? (
                 <div className="text-center py-20 text-slate-400">Loading your applications...</div>
             ) : applications.length === 0 ? (
