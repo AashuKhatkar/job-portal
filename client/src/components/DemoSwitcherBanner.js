@@ -67,19 +67,6 @@ export const DemoSwitcherBanner = () => {
                         <span>Recruiter</span>
                     </button>
 
-                    <button
-                        onClick={() => handleQuickSwitch('admin')}
-                        className={`px-2.5 py-1 rounded transition font-medium flex items-center space-x-1 ${
-                            user?.role === 'admin'
-                                ? 'bg-emerald-600 text-white shadow ring-2 ring-emerald-400'
-                                : 'bg-slate-800 hover:bg-slate-700 text-slate-200'
-                        }`}
-                        title="Login as System Admin"
-                    >
-                        <span>🛡️</span>
-                        <span>Admin</span>
-                    </button>
-
                     {user && (
                         <div className="flex items-center pl-2 border-l border-slate-700 space-x-2">
                             <span className="text-slate-400 hidden md:inline">
