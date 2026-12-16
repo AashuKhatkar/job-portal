@@ -155,6 +155,51 @@ export const createJob = async (req, res) => {
 // PATCH /api/jobs/:id (owner recruiter or admin only - IDOR protected)
 export const updateJob = async (req, res) => {
     try {
+        const { title, description, location, workMode, status } = req.body;
+        if (title !== undefined && (
+            typeof title !== 'string' || !title.trim() || title.length > 120
+        )) {
+            return res.status(400).json({
+                error: 'Job title must be between 1 and 120 characters.'
+            });
+        }
+
+        if (description !== undefined && (
+            typeof description !== 'string' ||
+            !description.trim() ||
+            description.length > 10000
+        )) {
+            return res.status(400).json({
+                error: 'Job description must be between 1 and 10000 characters.'
+            });
+        }
+
+        if (location !== undefined && (
+            typeof location !== 'string' || !location.trim()
+        )) {
+            return res.status(400).json({
+                error: 'Please provide a valid job location.'
+            });
+        }
+
+        if (
+            workMode !== undefined &&
+            !['Remote', 'On-site', 'Hybrid'].includes(workMode)
+        ) {
+            return res.status(400).json({
+                error: 'Invalid work mode.'
+            });
+        }
+
+        if (
+            status !== undefined &&
+            !['active', 'closed'].includes(status)
+        ) {
+            return res.status(400).json({
+                error: 'Invalid job status.'
+            });
+        }
+
         const job = await Job.findById(req.params.id);
         if (!job) {
             return res.status(404).json({ error: 'Job not found.' });
@@ -172,8 +217,16 @@ export const updateJob = async (req, res) => {
             }
         });
 
+        if (title !== undefined) job.title = title.trim();
+        if (description !== undefined) job.description = description.trim();
+        if (location !== undefined) job.location = location.trim();
+
         await job.save();
-        return res.status(200).json({ message: 'Job updated successfully', job });
+
+        return res.status(200).json({
+            message: 'Job updated successfully',
+            job
+        });
     } catch (error) {
         return res.status(500).json({ error: 'Failed to update job.' });
     }
